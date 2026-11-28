@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Winfred Biribonwa Kyosaba, A Memory Lane</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Thankful. Proud. Celebrating you.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dr. Winfred Biribonwa Kyosaba, A Memory Lane">
+<meta property="og:description" content="Thankful. Proud. Celebrating you.">
+<meta property="og:url" content="https://eugikats.github.io/kyosaba-memory-lane/">
+<meta property="og:image" content="https://eugikats.github.io/kyosaba-memory-lane/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="vendor/fonts.css">
+<script>window.__asset = function (p) { return p; };</script>
+<script src="vendor/react.js"></script>
+<script src="vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>html,body{margin:0;background:#030617}a{color:#f8e4a0}a:hover{color:#fff4b8}button{font-family:inherit}</style>
+</helmet>
+<div onMouseMove="{{ wake }}" onClick="{{ wake }}" style="position:fixed;inset:0;background:#030617;color:#e9e4d6;font-family:Montserrat,Helvetica,Arial,sans-serif;overflow:hidden;cursor:{{ cursor }}">
+  <div ref="{{ stageRef }}" style="position:absolute;inset:0"></div>
+
+  <sc-if value="{{ showStart }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;background:radial-gradient(120% 80% at 50% 38%,#11205e 0%,#060c2b 62%,#030617 100%)">
+      <div style="font:600 12px/1 Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#e3bb4c">Thankful. Proud. Celebrating you.</div>
+      <div style="font:700 clamp(36px,6vw,76px)/1.02 'Bodoni Moda',serif;color:#f7f1e3;max-width:900px;text-wrap:balance">Dr. Winfred Biribonwa Kyosaba</div>
+      <div style="font:italic 500 clamp(20px,2.6vw,32px)/1 'Bodoni Moda',serif;color:#f8e4a0">A Memory Lane</div>
+      <button onClick="{{ start }}" style="margin-top:14px;padding:16px 34px;border-radius:999px;border:1px solid #fff4b8;background:linear-gradient(115deg,#8f6a14 0%,#f7e07c 20%,#c9972a 42%,#fff4b8 56%,#b8861f 76%,#f3d56e 100%);color:#1a1405;font:600 13px/1 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;opacity:{{ startOpacity }}">{{ startLabel }}</button>
+      <label style="font:500 12px/1.5 Montserrat,sans-serif;letter-spacing:.08em;color:#f8e4a0;cursor:pointer;text-decoration:underline">{{ musicLabel }}<input type="file" accept="audio/*" onChange="{{ pickMusic }}" style="display:none"></label>
+      <div style="font:400 12px/1.6 Montserrat,sans-serif;color:#cfc8b4;max-width:460px">Turn the volume up. Music plays softly throughout and lowers by itself during the two videos. Space pauses, arrows skip, F is full screen.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showEnd }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;bottom:48px;z-index:10;display:flex;justify-content:center">
+      <button onClick="{{ replay }}" style="padding:14px 28px;border-radius:999px;border:1px solid #f7e07c;background:rgba(6,12,43,.8);color:#f8e4a0;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer">Replay</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showControls }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;bottom:0;z-index:9;padding:36px 22px 18px;background:linear-gradient(0deg,rgba(3,6,23,.9),rgba(3,6,23,0));display:flex;flex-direction:column;gap:12px;opacity:{{ uiOpacity }};transition:opacity .5s;pointer-events:{{ uiPointer }}">
+      <div style="height:2px;background:rgba(212,171,85,.28);position:relative"><div ref="{{ barRef }}" style="position:absolute;left:0;top:-1px;bottom:-1px;width:0;background:linear-gradient(90deg,#b8861f,#f7e07c,#fff4b8)"></div></div>
+      <div style="display:flex;align-items:center;gap:18px">
+        <button onClick="{{ prev }}" aria-label="Previous" style="background:none;border:0;color:#f8e4a0;cursor:pointer;padding:8px"><svg width="18" height="18" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h1.6v10H2zM11 1v10L4.5 6z"/></svg></button>
+        <button onClick="{{ toggle }}" aria-label="Play or pause" style="background:none;border:0;color:#f8e4a0;cursor:pointer;padding:8px"><svg width="20" height="20" viewBox="0 0 12 12" fill="currentColor"><path d="{{ playIcon }}"/></svg></button>
+        <button onClick="{{ next }}" aria-label="Next" style="background:none;border:0;color:#f8e4a0;cursor:pointer;padding:8px"><svg width="18" height="18" viewBox="0 0 12 12" fill="currentColor"><path d="M10.4 1H12v10h-1.6zM1 1l6.5 5L1 11z"/></svg></button>
+        <div style="flex:1;font:500 11px/1.3 Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f8e4a0">{{ label }}</div>
+        <button onClick="{{ fullscreen }}" aria-label="Full screen" style="background:none;border:0;color:#f8e4a0;cursor:pointer;padding:8px"><svg width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 4V1h3M8 1h3v3M11 8v3H8M4 11H1V8"/></svg></button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  customURL = __asset('uploads/song.mp3');
+  stageRef = React.createRef();
+  barRef = React.createRef();
+  state = { recording: false, recMsg: '', phase: 'idle', pct: 0, paused: false, ui: true, label: '', musicName: 'Sabisanira, Twina Herbert' };
+  IMG = 'uploads/Kyosaba_Memory_Lane_v2_compressed/images/';
+  GOLD = 'linear-gradient(115deg,#8f6a14 0%,#f7e07c 20%,#c9972a 42%,#fff4b8 56%,#b8861f 76%,#f3d56e 100%)';
+  items = [
+    {t:'hero'},
+    {t:'chapter',n:'Chapter 1',title:'The People Who Made Me'},
+    {t:'photo',src:'01_roots_parents_and_brother.jpg',cap:'They made me who I am. Daddy, my brother and mummy.'},
+    {t:'group',cap:'Daddy and Mummy.',photos:[{src:'34_roots_daddy_akiiki_alipio.jpg',l:'Akiiki Alipio, AKA Mr. Handsome. Daddy.'},{src:'38_roots_mummy_atwooki_eugenia.jpg',l:'Atwooki Eugenia, AKA Mrs. Handsome. Mummy.'}]},
+    {t:'photo',src:'02_roots_drama_entertaining_mum_and_dad.jpg',cap:'Drama, entertaining mum and dad.',sub:'For their 40th marriage anniversary.'},
+    {t:'group',cap:'Time with Mummy.',sub:'AKA Mrs. Handsome.',photos:[{src:'63_time_with_mummy.jpg'},{src:'88_mummy_seated.jpg'}]},
+    {t:'group',cap:'Auntie BBB.',sub:'Big sister. Senga wa baana. Without her, I would be nowhere.',photos:[{src:'14_roots_elder_sister_beatrice.jpg'},{src:'41_bbb_with_eugene_and_eugenia.jpg'},{src:'42_bbb_selfie.jpg'},{src:'43_bbb_with_two_women.jpg'}]},
+    {t:'group',uniform:true,cap:'Ateenyi Vincent.',sub:'Taata Brother.',photos:[{src:'../../Ateenyi%20Vincent.jpg'},{src:'../../IMG_4732.JPG',l:'Mummy Counsellor 🥰🥰'},{src:'59_ateenyi_and_uncle_salvo.jpg'},{src:'69_jaja_and_taata_ateenyi.jpg'}]},
+    {t:'group',cap:'Leocardia, Mummy.',sub:'Mummy, your love and care is overwhelming.',photos:[{src:'13_roots_leocardia_mummy_mother_to_the_family.jpg'},{src:'89_leocardia_mall_selfie.jpg'},{src:'90_leocardia_with_baby.jpg'}]},
+    {t:'group',cap:'My sisters.',photos:[{src:'32_roots_tr_betty_twin_sister.jpg',l:'Tr Betty. My twin sister.'},{src:'83_auntie_lillian.jpg',l:'Auntie Lillian. Younger sister.'},{src:'61_the_kabagenyis.jpg',l:'Auntie Pauline. Younger sister.'}]},
+    {t:'group',cap:'Uncle Agaba, Brother.',photos:[{src:'../../E49F35C7-1291-49F7-A5F8-9B2ED6F5B207.JPG'},{src:'../../IMG_4629.JPG'},{src:'../../IMG_4573.jpeg'}]},
+    {t:'group',cap:'The brothers and uncles.',photos:[{src:'62_the_brothers.jpg',l:'The brothers.'},{src:'44_auntie_and_uncles.jpg',l:'Auntie and uncles.'}]},
+    {t:'group',cap:'Rest with the angels.',photos:[{src:'15_roots_elder_brother_julius.jpg',l:'Elder brother Julius.'},{src:'64_uncle_julius.jpg',l:'Uncle Julius.'},{src:'16_roots_elder_brother_ladislaus.jpg',l:'Elder brother Ladislaus.'},{src:'03_roots_30th_anniversary_of_mum_and_dad.jpg',l:'George, our first born. Taking a reading at his funeral.'}]},
+    {t:'group',cap:'My Family.',photos:[{src:'58_alex_nephew.jpg'},{src:'60_my_family.jpg'},{src:'65_familia_a.jpg'},{src:'86_family_gathering.jpg'},{src:'87_auntie_pauline.jpg'}]},
+    {t:'group',cap:'Family time.',photos:[{src:'67_family_time_a.jpg'},{src:'68_family_time_b.jpg'},{src:'70_family_time_c.jpg'},{src:'57_family_couple.jpg'}]},
+    {t:'chapter',n:'Chapter 2',title:'Children and Grandchildren'},
+    {t:'group',cap:'Claire and Emilly.',photos:[{src:'04_family_parenting_claire_and_emilly_mityana.jpg',l:'Parenting Claire and Emilly, Kakindu, Mityana.'},{src:'05_family_claire_and_bosco_looking_at_us.jpg',l:'This was Claire and Bosco looking at us.'}]},
+    {t:'group',cap:'Graduation days.',photos:[{src:'19_children_claires_graduation.jpg',l:'Claire’s graduation.'},{src:'20_children_emillys_graduation.jpg',l:'Emilly’s graduation.'},{src:'21_children_emilly_and_mummy.jpg',l:'Emilly and Mummy.'},{src:'22_children_leocardia_mummy_at_emilly_grad.jpg',l:'Auntie Leocardia (Mummy) at Emilly’s graduation.'}]},
+    {t:'group',cap:'Her children.',photos:[{src:'24_children_samuel_son.jpg',l:'Samuel, son.'},{src:'77_my_daughters.jpg',l:'My daughters.'},{src:'../../Camilla.jpg',l:'Camilla, Daughter'}]},
+    {t:'group',cap:'Jajja and the grandchildren.',photos:[{src:'76_jajja_grandchildren_younger.jpg',l:'When they were younger.'},{src:'73_jaja_and_bazukulu.jpg',l:'Jajja and Bazukulu.'},{src:'74_jaja_and_twins.jpg',l:'Jajja and twins.'}]},
+    {t:'group',cap:'Children and grandchildren.',photos:[{src:'75_jaja_children_grandchildren.jpg'},{src:'78_children_and_grandchildren.jpg'}]},
+    {t:'video',src:'85_dance_party_with_jaja.mp4',poster:'85_dance_party_poster.jpg',ar:1.78,cap:'Dance party.'},
+    {t:'chapter',n:'Chapter 3',title:'Looking Past the Behaviour',sub:'From a Grade III classroom to a doctorate.'},
+    {t:'group',cap:'Shimoni Teachers College.',photos:[{src:'28_career_shimoni_teachers_college_a.jpg'},{src:'29_career_shimoni_teachers_college_b.jpg'}]},
+    {t:'photo',src:'25_career_diploma_teachers_education.jpg',cap:'Diploma in Teacher Education.'},
+    {t:'group',cap:'Bachelor’s celebration.',photos:[{src:'07_career_bachelors_celebration_2007.jpg',l:'2007.'},{src:'27_career_bachelors_celebration_b.jpg'},{src:'36_career_taata_brother_gifting.jpg',l:'My Taata Brother gifting me.'}]},
+    {t:'group',cap:'Master’s celebration.',photos:[{src:'26_career_bachelors_celebration_a.jpg',l:'With Taata Sam.'},{src:'33_career_thanking_god.jpg',l:'Thanking God.'},{src:'31_career_gods_love.jpg',l:'God’s love.'}]},
+    {t:'group',cap:'Master’s degree.',sub:'From Grade three to Doctor. I am here, mum.',photos:[{src:'08b_career_masters_degree_award.jpg',l:'Master’s degree award.'},{src:'37_career_winnie_and_winnie.jpg',l:'Winnie and Winnie.'},{src:'35_career_dr_sarah_bunoti.jpg',l:'Dr. Sarah Bunoti inspired me a lot.'}]},
+    {t:'group',cap:'Self care.',photos:[{src:'06_family_fun_time_back_to_school.jpg',l:'Self care moments with Emilly.'},{src:'40_selfcare_a_little_me_time.jpg',l:'A little me time.'}]},
+    {t:'quote',text:'Counselling is not about having all the answers.',by:'Dr. Kyosaba, Daily Monitor, 28 October 2026'},
+    {t:'photo',src:'08_career_monitor_clipping_full.png',cap:'In the Daily Monitor, 28 October 2026.',sub:'Her counselling rests on one belief: every person has worth and potential.',clean:true,big:true},
+    {t:'chapter',n:'Chapter 4',title:'Standing With Students'},
+    {t:'group',cap:'Kyambogo University Counselling Initiative.',photos:[{src:'45_kyu_counselling_initiative_chair_award.jpg',l:'Award for chairing the Initiative.'},{src:'49_kyu_mentorship_awards.jpg',l:'Mentorship awards.'},{src:'55_kyu_mentorship_initiative.jpg',l:'Mentorship initiative.'}]},
+    {t:'group',cap:'The Guidance and Counselling Unit.',photos:[{src:'54_guidance_unit_colleagues_a.jpg'},{src:'53_guidance_unit_colleagues_b.jpg'}]},
+    {t:'group',cap:'Guidance and Counselling open day.',photos:[{src:'72_open_day_a.jpg'},{src:'71_open_day_b.jpg'},{src:'52_guidance_unit_talk.jpg'}]},
+    {t:'group',cap:'Break the silence. Suicide is preventable.',photos:[{src:'50_suicide_prevention_a.jpg'},{src:'51_suicide_prevention_b.jpg'},{src:'82_walk.jpg',l:'Walk.'},{src:'79_dance_and_drama.jpg',l:'Some dance and drama.'}]},
+    {t:'group',cap:'Children’s day.',photos:[{src:'48_childrens_day.jpg'},{src:'47_childrens_day_2.jpg'}]},
+    {t:'group',photos:[{src:'56_papa.jpg'}]},
+    {t:'photo',src:'11_kyambogo_last_lecture_cohost_photo_only.png',cap:'Co-host, The Last Lecture, Season 4.',sub:'Senior Counselling Psychologist, Kyambogo University. 7 November 2024.',clean:true},
+    {t:'chapter',n:'Chapter 5',title:'Building Something of Her Own'},
+    {t:'group',cap:'Uganda Counselling Association.',sub:'Board Member.',photos:[{src:'80_uca_board_member.jpg'},{src:'81_uca_board_members.jpg'}]},
+    {t:'photo',src:'10_winrise_founder_with_quote.png',cap:'Founding Partner and Executive Director.',sub:'Winrise Counselling and Wellness',clean:true,big:true},
+    {t:'chapter',n:'Chapter 6',title:'Doctor of Philosophy'},
+    {t:'thesis'},
+    {t:'video',src:'84_graduation_walk.mp4',poster:'84_graduation_walk_poster.jpg',ar:0.5625,cap:'Graduation walk.'},
+    {t:'finale'}
+  ];
+
+  componentDidMount() {
+    window.__film = this;
+    this.onKey = (e) => {
+      if (this.state.phase !== 'playing') return;
+      if (e.code === 'Space') { e.preventDefault(); this.toggle(); }
+      else if (e.code === 'ArrowRight') this.next();
+      else if (e.code === 'ArrowLeft') this.prev();
+      else if (e.key === 'f' || e.key === 'F') this.fullscreen();
+    };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); this.dead = true; }
+
+  mk(tag, style, html) {
+    const e = document.createElement(tag);
+    if (style) Object.assign(e.style, style);
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  fade(el, delay, dy) {
+    el.style.opacity = '0';
+    el.animate([{ opacity: 0, transform: 'translateY(' + (dy == null ? 18 : dy) + 'px)' }, { opacity: 1, transform: 'none' }],
+      { duration: this.beatOn ? 900 : 1400, delay: delay || 0, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+  }
+
+  /* ---------- loading ---------- */
+  ensure(it) {
+    const srcs = [it.src && it.t === 'photo' ? it.src : null, it.poster, ...(it.photos || []).map(p => p.src), it.t === 'finale' ? '12_phd_regalia_portrait.png' : null].filter(Boolean);
+    return Promise.race([Promise.all(srcs.map(s => this.ar[s] ? 0 : new Promise(res => {
+      const im = new Image();
+      const fin = () => { this.ar[s] = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1.4; res(); };
+      im.onload = fin; im.onerror = fin; im.src = __asset(this.IMG + s);
+    }))), new Promise(r => setTimeout(r, 8000))]);
+  }
+  preload() {
+    this.ar = {};
+    const srcs = new Set(['12_phd_regalia_portrait.png']);
+    this.items.forEach(it => { if (it.src && it.t === 'photo') srcs.add(it.src); if (it.poster) srcs.add(it.poster); (it.photos || []).forEach(p => srcs.add(p.src)); });
+    const list = [...srcs]; let done = 0;
+    return Promise.all(list.map(s => new Promise(res => {
+      const im = new Image();
+      const fin = () => { this.ar[s] = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1.4; done++; this.setState({ pct: Math.round(done / list.length * 100) }); res(); };
+      im.onload = fin; im.onerror = fin; im.src = __asset(this.IMG + s);
+    })));
+  }
+
+  /* ---------- music ---------- */
+  initAudio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = this.ctx = new AC();
+    const master = ctx.createGain();
+    const music = this.music = ctx.createGain(); music.gain.value = 0;
+    const gen = this.gen = ctx.createGain(); gen.gain.value = 1;
+    const dry = ctx.createGain(); dry.gain.value = 0.7;
+    const wet = ctx.createGain(); wet.gain.value = 0.9;
+    const conv = ctx.createConvolver();
+    const len = ctx.sampleRate * 4, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    conv.buffer = ir;
+    gen.connect(dry); dry.connect(music); gen.connect(conv); conv.connect(wet); wet.connect(music);
+    music.connect(master); master.connect(ctx.destination);
+    this.base = 0.55;
+    if (this.customURL) {
+      const a = this.customAudio = new Audio(this.customURL); a.loop = false;
+      const START = this.userPicked ? 0 : 10;
+      a.currentTime = START;
+      a.addEventListener('loadedmetadata', () => { if (a.currentTime < START) a.currentTime = START; });
+      a.addEventListener('ended', () => { a.currentTime = START; a.play().catch(() => {}); });
+      a.volume = 0.5; this.fixedVol = a.volume !== 0.5;
+      a.volume = 0; gen.gain.value = 0; a.play().catch(() => {});
+    } else this.startGenerator();
+    this.musicTo(this.base, 2.5);
+    this.beatOn = !!(this.customAudio && !this.userPicked);
+    if (this.beatOn) this.startBeats();
+  }
+  /* beat grid of the song: 69 bpm, first beat at 0.219s; cuts land on every 2nd beat */
+  startBeats() {
+    this.BP = 0.8693; this.BO = 0.219; this.Q = this.BP * 2; this.lastBeat = -1;
+    this.beatTimer = setInterval(() => {
+      const a = this.customAudio; if (!a || a.paused) return;
+      const k = Math.floor((a.currentTime - this.BO) / this.BP);
+      if (k !== this.lastBeat) {
+        this.lastBeat = k;
+        if (k % 2 === 0 && this.cur) {
+          const g = this.cur.querySelector('[data-glow]');
+          if (g && g.animate) g.animate([{ opacity: 1, transform: 'translate(-50%,-50%) scale(1.25)' }, { opacity: 0.55, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 900, easing: 'ease-out' });
+        }
+      }
+    }, 20);
+  }
+  alignWait() {
+    return new Promise(res => {
+      const a = this.customAudio; let last = null;
+      const tk = setInterval(() => {
+        if (this.skip || this.dead || !a) { clearInterval(tk); res(); return; }
+        const ph = ((a.currentTime - this.BO) % this.Q + this.Q) % this.Q;
+        if (last !== null && ph < last - this.Q / 2) { clearInterval(tk); res(); return; }
+        last = ph;
+      }, 15);
+    });
+  }
+  midi(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+  startGenerator() {
+    const ctx = this.ctx, step = 0.6;
+    const prog = [
+      { b: 36, n: [60, 64, 67, 71, 72, 76] }, { b: 31, n: [59, 62, 67, 71, 74, 79] },
+      { b: 33, n: [57, 60, 64, 69, 72, 76] }, { b: 29, n: [57, 60, 65, 69, 72, 77] }];
+    let next = ctx.currentTime + 0.2, s = 0;
+    const pad = (f, t, d) => {
+      [-6, 6].forEach(det => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+        o.type = 'triangle'; o.frequency.value = f; o.detune.value = det;
+        lp.type = 'lowpass'; lp.frequency.value = 900;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.045, t + 2); g.gain.setValueAtTime(0.045, t + d - 0.5); g.gain.linearRampToValueAtTime(0, t + d + 2.5);
+        o.connect(lp); lp.connect(g); g.connect(this.gen); o.start(t); o.stop(t + d + 2.7);
+      });
+    };
+    const pluck = (f, t, v) => {
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f; o2.type = 'triangle'; o2.frequency.value = f * 2; g2.gain.value = 0.25;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(this.gen); o.start(t); o2.start(t); o.stop(t + 3.4); o2.stop(t + 3.4);
+    };
+    const pat = [0, 2, 1, 3, 2, 4, 3, 5];
+    const tick = () => {
+      if (this.dead || !this.ctx) return;
+      while (next < ctx.currentTime + 0.9) {
+        const ch = prog[Math.floor(s / 8) % 4], k = s % 8;
+        if (k === 0) { pad(this.midi(ch.b + 12), next, 8 * step); pad(this.midi(ch.n[1] - 12), next, 8 * step); pluck(this.midi(ch.b), next, 0.16); }
+        if (Math.random() < 0.88) pluck(this.midi(ch.n[pat[k]]), next + (Math.random() * 0.02), 0.07 + Math.random() * 0.05);
+        next += step; s++;
+      }
+    };
+    this.genTimer = setInterval(tick, 200); tick();
+  }
+  musicTo(v, tau) {
+    if (!this.ctx) return;
+    this.music.gain.cancelScheduledValues(this.ctx.currentTime);
+    this.music.gain.setTargetAtTime(v, this.ctx.currentTime, tau);
+    const a = this.customAudio;
+    if (a) {
+      clearInterval(this.volT);
+      this.volT = setInterval(() => {
+        const d = v - a.volume;
+        if (Math.abs(d) < 0.004) { a.volume = Math.max(0, Math.min(1, v)); clearInterval(this.volT); }
+        else a.volume = Math.max(0, Math.min(1, a.volume + d * (0.05 / tau)));
+      }, 50);
+    }
+  }
+  duck(on) {
+    this.ducked = on;
+    const a = this.customAudio;
+    if (this.fixedVol && a) { if (on) a.pause(); else if (!this.paused) a.play().catch(() => {}); }
+    this.musicTo(on ? this.base * 0.18 : this.base, 0.7);
+  }
+
+  /* ---------- run control ---------- */
+  pickMusic = (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    this.userPicked = true; this.customURL = URL.createObjectURL(f); this.setState({ musicName: f.name });
+  };
+  record = async () => {
+    if (this.state.phase !== 'idle') return;
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include' });
+      if (!stream.getAudioTracks().length) this.setState({ recMsg: 'No audio shared. Tick "Share tab audio" for sound in the file.' });
+      const types = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+      const mime = types.find(t => MediaRecorder.isTypeSupported(t));
+      const rec = this.recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000 });
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+        a.download = 'Kyosaba Memory Lane.webm'; document.body.appendChild(a); a.click(); a.remove();
+        this.recorder = null; this.setState({ recording: false });
+      };
+      stream.getVideoTracks()[0].onended = () => { if (this.recorder && this.recorder.state !== 'inactive') this.recorder.stop(); };
+      this.setState({ recording: true, recMsg: '' });
+      rec.start(1000);
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      await new Promise(r => setTimeout(r, 1200));
+      this.start();
+    } catch (e) {
+      this.setState({ recMsg: 'Recording was not started. Open this page in its own browser tab and allow screen sharing.' });
+    }
+  };
+  primeVideos() {
+    if (this.vids) return;
+    this.vids = {};
+    this.items.forEach(it => {
+      if (it.t !== 'video') return;
+      const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto';
+      v.src = __asset(this.IMG + it.src); v.load(); this.vids[it.src] = v;
+    });
+  }
+  start = async () => {
+    if (this.state.phase !== 'idle') return;
+    this.setState({ phase: 'loading' });
+    try { this.primeVideos(); } catch (e) {}
+    try { this.initAudio(); } catch (e) {}
+    this.ar = {};
+    await Promise.all(this.items.slice(0, 6).map(it => this.ensure(it)));
+    this.setState({ phase: 'playing' });
+    setTimeout(() => this.items.forEach(it => this.ensure(it)), 3000);
+    this.runLoop();
+  };
+  replay = () => {
+    this.musicTo(this.base, 1.5); if (this.customAudio) this.customAudio.play().catch(() => {});
+    this.setState({ phase: 'playing' }); this.i = 0; this.runLoop();
+  };
+  toggle = () => {
+    const p = !this.state.paused; this.paused = p; this.setState({ paused: p });
+    const st = this.stage;
+    st.getAnimations({ subtree: true }).forEach(a => p ? a.pause() : a.play());
+    st.querySelectorAll('video').forEach(v => { if (p) v.pause(); else v.play().catch(() => {}); });
+    if (this.ctx) p ? this.ctx.suspend() : this.ctx.resume();
+    if (this.customAudio) p || (this.fixedVol && this.ducked) ? this.customAudio.pause() : this.customAudio.play().catch(() => {});
+  };
+  next = () => { this.jump = Math.min(this.items.length - 1, this.i + 1); this.skip = true; if (this.paused) this.toggle(); };
+  prev = () => { this.jump = Math.max(0, this.i - 1); this.skip = true; if (this.paused) this.toggle(); };
+  fullscreen = () => { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen && d.documentElement.requestFullscreen(); };
+  wake = () => {
+    if (this.state.phase !== 'playing') return;
+    if (!this.state.ui) this.setState({ ui: true });
+    clearTimeout(this.uiT); this.uiT = setTimeout(() => this.setState({ ui: false }), 3000);
+  };
+  sleep(ms) {
+    return new Promise(res => {
+      let e = 0;
+      const tk = setInterval(() => {
+        if (this.skip || this.dead) { clearInterval(tk); res(); return; }
+        if (!this.paused) { e += 100; if (e >= ms) { clearInterval(tk); res(); } }
+      }, 100);
+    });
+  }
+  waitVideo(v) {
+    return new Promise(res => {
+      let e = 0;
+      const tk = setInterval(() => {
+        if (!this.paused) e += 100;
+        if (this.skip || this.dead || v.ended || e >= 20000) { clearInterval(tk); res(); }
+      }, 100);
+    });
+  }
+  async runLoop() {
+    if (this.running) return; this.running = true;
+    this.stage = this.stageRef.current;
+    if (this.i == null) this.i = 0;
+    this.wake();
+    while (this.i < this.items.length && !this.dead) {
+      const it = this.items[this.i];
+      if (it.t === 'chapter') this.chapterLabel = it.n + '. ' + it.title;
+      if (it.t === 'hero') this.chapterLabel = 'Prologue';
+      this.setState({ label: this.chapterLabel || '' });
+      if (this.barRef.current) this.barRef.current.style.width = (this.i / (this.items.length - 1) * 100) + '%';
+      await this.ensure(it);
+      const scene = this.build(it);
+      this.stage.appendChild(scene.el);
+      scene.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: this.beatOn ? 700 : 1500, fill: 'forwards', easing: 'ease-in-out' });
+      this.duck(it.t === 'video');
+      const old = this.cur; this.cur = scene.el;
+      if (old) { old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: this.beatOn ? 700 : 1500, fill: 'forwards', easing: 'ease-in-out' }).onfinish = () => old.remove(); }
+      if (scene.run) await scene.run(); else await this.sleep(this.beatOn ? scene.dur - 700 : scene.dur);
+      if (this.beatOn && !this.skip && this.i < this.items.length - 1) await this.alignWait();
+      this.skip = false;
+      if (this.jump != null) { this.i = this.jump; this.jump = null; } else this.i++;
+    }
+    this.running = false;
+    if (!this.dead) {
+      this.musicTo(0, 3);
+      if (this.fixedVol && this.customAudio) setTimeout(() => this.state.phase === 'ended' && this.customAudio.pause(), 6000);
+      this.i = 0; this.setState({ phase: 'ended' });
+      if (this.recorder && this.recorder.state !== 'inactive') setTimeout(() => this.recorder && this.recorder.stop(), 4000);
+    }
+  }
+
+  /* ---------- scenes ---------- */
+  build(it) {
+    const W = this.stage.clientWidth, H = this.stage.clientHeight, u = Math.min(W, H * 1.6) / 100;
+    const GOLD = this.GOLD, IMG = this.IMG;
+    const el = this.mk('div', { position: 'absolute', inset: '0', opacity: '0', overflow: 'hidden', background: 'radial-gradient(120% 80% at 50% 38%,#11205e 0%,#060c2b 62%,#030617 100%)' });
+    const glow = this.mk('div', { position: 'absolute', left: '50%', top: '44%', width: '70vmin', height: '70vmin', transform: 'translate(-50%,-50%)', background: 'radial-gradient(closest-side,rgba(227,187,76,.3),rgba(227,187,76,0))', opacity: '0.55' });
+    glow.dataset.glow = '1'; el.appendChild(glow);
+    const wrap = this.mk('div', { position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 6vw' });
+    el.appendChild(wrap);
+    const T = (txt, st) => this.mk('div', Object.assign({ fontFamily: "'Bodoni Moda',serif", color: '#f7f1e3' }, st), txt);
+    const gt = { background: GOLD, webkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', webkitTextFillColor: 'transparent' };
+    const frameSt = { padding: Math.max(6, u * 0.8) + 'px', border: '5px solid transparent', background: 'linear-gradient(#f7f1e3,#f7f1e3) padding-box,' + GOLD + ' border-box', boxShadow: '0 0 0 1px rgba(255,244,184,.35),0 0 40px rgba(227,187,76,.2),0 30px 60px rgba(0,0,0,.6)', borderRadius: '3px' };
+    const kb = (node, dur, dir) => node.animate([{ transform: 'scale(1)' }, { transform: 'scale(' + (dir || 1.06) + ')' }], { duration: dur + 2500, easing: 'linear', fill: 'forwards' });
+    const scene = { el };
+
+    if (it.t === 'hero') {
+      const a = T('Thankful. Proud. Celebrating you.', { font: '600 ' + Math.max(12, u * 1.1) + 'px Montserrat', letterSpacing: '.32em', textTransform: 'uppercase' }); Object.assign(a.style, gt);
+      const h = T('Dr. Winfred Biribonwa Kyosaba', { fontWeight: '700', fontSize: u * 6.2 + 'px', lineHeight: '1.02', margin: u * 2 + 'px 0 ' + u * 1.2 + 'px', maxWidth: '85%', textWrap: 'balance' });
+      const em = T('A Memory Lane', { fontStyle: 'italic', fontWeight: '500', fontSize: u * 3 + 'px', color: '#f8e4a0' });
+      const r = this.mk('div', { width: '160px', height: '2px', margin: u * 1.6 + 'px auto', background: 'linear-gradient(90deg,transparent,#f7e07c,#b8861f,#f7e07c,transparent)' });
+      const p = this.mk('div', { font: '400 ' + Math.max(14, u * 1.5) + 'px Montserrat', letterSpacing: '.08em', color: '#e9e4d6' }, 'Doctor of Philosophy, 2026');
+      [a, h, em, r, p].forEach((n, k) => { wrap.appendChild(n); this.fade(n, 400 + k * 450); });
+      kb(wrap, 4500, 1.04); scene.dur = 6000;
+    } else if (it.t === 'chapter') {
+      const n = this.mk('div', { font: '600 ' + Math.max(12, u * 1.1) + 'px Montserrat', letterSpacing: '.34em', textTransform: 'uppercase' }, it.n); Object.assign(n.style, gt);
+      const h = T(this.esc(it.title), { fontStyle: 'italic', fontWeight: '500', fontSize: u * 6 + 'px', lineHeight: '1.04', margin: u * 1.6 + 'px 0', maxWidth: '80%', textWrap: 'balance' });
+      wrap.appendChild(n); wrap.appendChild(h); this.fade(n, 300); this.fade(h, 900);
+      if (it.sub) { const s = this.mk('div', { font: '400 ' + Math.max(15, u * 1.6) + 'px Montserrat', color: '#f8e4a0' }, this.esc(it.sub)); wrap.appendChild(s); this.fade(s, 1700); }
+      scene.dur = it.sub ? 3800 : 3000;
+    } else if (it.t === 'photo') {
+      const ar = this.ar[it.src] || 1.4;
+      const bg = this.mk('div', { position: 'absolute', inset: '-6%', backgroundImage: 'url("' + __asset(IMG + it.src) + '")', backgroundSize: 'cover', backgroundPosition: 'center', filter: 'blur(46px) brightness(.38) saturate(1.2)' });
+      el.insertBefore(bg, glow);
+      const capH = u * 8, bw = W * (it.big ? 0.84 : 0.76), bh = H * 0.9 - capH - 40;
+      let w = Math.min(bw, bh * ar), h = w / ar;
+      const inner = this.mk('div', { display: 'flex', flexDirection: 'column', alignItems: 'center' });
+      const fr = this.mk('div', frameSt); const im = this.mk('img', { display: 'block', width: w + 'px', height: h + 'px', filter: it.clean ? 'none' : 'sepia(.1) saturate(1.04)' });
+      im.src = __asset(IMG + it.src); fr.appendChild(im); inner.appendChild(fr);
+      const cp = this.mk('div', { marginTop: u * 1.8 + 'px' });
+      cp.appendChild(T(this.esc(it.cap), { fontStyle: 'italic', fontWeight: '500', fontSize: Math.max(18, u * 2.3) + 'px', lineHeight: '1.3', textWrap: 'balance' }));
+      if (it.sub) cp.appendChild(this.mk('div', { font: '400 ' + Math.max(13, u * 1.2) + 'px Montserrat', letterSpacing: '.06em', color: '#f8e4a0', marginTop: '8px' }, this.esc(it.sub)));
+      inner.appendChild(cp); wrap.appendChild(inner); this.fade(cp, 900);
+      const dur = it.big ? 5000 : 3800; kb(inner, dur, 1.05); scene.dur = dur;
+    } else if (it.t === 'group') {
+      const ps = it.photos, n = ps.length, gap = 14, ex = 16;
+      const gw = W * 0.82, hasL = ps.some(p => p.l), lblH = hasL ? 56 : 0, capH = (it.cap ? u * 4 : 0) + (it.sub ? 30 : 0) + 24;
+      const maxTotal = H * 0.88 - capH - 30;
+      const ars = ps.map(p => it.uniform ? 1.25 : (this.ar[p.src] || 1.4));
+      let opts;
+      if (n === 1) opts = [[[0]]]; else if (n === 2) opts = [[[0, 1]], [[0], [1]]]; else if (n === 3) opts = [[[0, 1, 2]], [[0, 1], [2]]];
+      else if (n === 4) opts = [[[0, 1, 2, 3]], [[0, 1], [2, 3]]];
+      else { const k = Math.ceil(n / 2), r1 = [], r2 = []; for (let q = 0; q < n; q++) (q < k ? r1 : r2).push(q); opts = [[r1, r2]]; if (n === 5) opts.push([[0, 1], [2, 3, 4]]); }
+      if (it.uniform) opts = [[[0, 1], [2, 3]]];
+      let best = null;
+      opts.forEach(rows => {
+        let hs = rows.map(r => { let sa = 0; r.forEach(k => sa += ars[k]); return (gw - ex * r.length - gap * (r.length - 1)) / sa; });
+        const fixed = rows.length * (ex + lblH) + gap * (rows.length - 1), sh = hs.reduce((a, b) => a + b, 0), sc = Math.min(1, (maxTotal - fixed) / sh);
+        hs = hs.map((h, ri) => Math.min(h * sc, rows[ri].length === 1 ? H * 0.52 : 1e9));
+        let area = 0; rows.forEach((r, ri) => r.forEach(k => area += hs[ri] * ars[k] * hs[ri]));
+        if (!best || area > best.area) best = { rows, hs, area };
+      });
+      const grid = this.mk('div', { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: gap + 'px' });
+      let ci = 0;
+      best.rows.forEach((r, ri) => {
+        const row = this.mk('div', { display: 'flex', justifyContent: 'center', alignItems: 'flex-start', gap: gap + 'px' });
+        r.forEach(k => {
+          const cell = this.mk('div', { display: 'flex', flexDirection: 'column', alignItems: 'center', width: best.hs[ri] * ars[k] + ex + 'px' });
+          const fr = this.mk('div', Object.assign({}, frameSt, { padding: '5px', borderWidth: '3px', boxShadow: '0 0 0 1px rgba(255,244,184,.3),0 0 26px rgba(227,187,76,.16),0 18px 36px rgba(0,0,0,.55)' }));
+          const im = this.mk('img', { display: 'block', width: best.hs[ri] * ars[k] + 'px', height: best.hs[ri] + 'px', objectFit: 'cover', objectPosition: '50% 25%' }); im.src = __asset(IMG + ps[k].src); fr.appendChild(im); cell.appendChild(fr);
+          if (ps[k].l) cell.appendChild(T(this.esc(ps[k].l), { fontStyle: 'italic', fontWeight: '500', fontSize: Math.max(13, u * 1.25) + 'px', lineHeight: '1.25', marginTop: '8px', textWrap: 'balance' }));
+          row.appendChild(cell); this.fade(cell, this.beatOn ? ci * 869 : 350 + ci * 550, 24); ci++;
+        });
+        grid.appendChild(row);
+      });
+      const fig = this.mk('div', { display: 'flex', flexDirection: 'column', alignItems: 'center' });
+      fig.appendChild(grid);
+      if (it.cap || it.sub) {
+        const cp = this.mk('div', { marginTop: '18px' });
+        if (it.cap) cp.appendChild(T(this.esc(it.cap), { fontStyle: 'italic', fontWeight: '500', fontSize: Math.max(20, u * 2.6) + 'px', lineHeight: '1.25' }));
+        if (it.sub) cp.appendChild(this.mk('div', { font: '400 ' + Math.max(13, u * 1.2) + 'px Montserrat', letterSpacing: '.06em', color: '#f8e4a0', marginTop: '6px' }, this.esc(it.sub)));
+        fig.appendChild(cp); this.fade(cp, 300);
+      }
+      wrap.appendChild(fig);
+      const dur = 2400 + 900 * n; kb(fig, dur, 1.03); scene.dur = dur;
+    } else if (it.t === 'quote') {
+      const q = T('\u201C' + this.esc(it.text) + '\u201D', { fontStyle: 'italic', fontWeight: '500', fontSize: u * 5 + 'px', lineHeight: '1.14', maxWidth: '78%', textWrap: 'balance' });
+      const c = this.mk('div', { marginTop: u * 2.4 + 'px', font: '500 ' + Math.max(12, u * 1.1) + 'px Montserrat', letterSpacing: '.2em', textTransform: 'uppercase', color: '#f8e4a0' }, this.esc(it.by));
+      wrap.appendChild(q); wrap.appendChild(c); this.fade(q, 400); this.fade(c, 1800); scene.dur = 4500;
+    } else if (it.t === 'thesis') {
+      const l = this.mk('div', { font: '500 ' + Math.max(12, u * 1.1) + 'px Montserrat', letterSpacing: '.3em', textTransform: 'uppercase', color: '#e3bb4c' }, 'Her doctoral research');
+      const h = T('Locus of Control, Sex Motives and Risky Sexual Behaviours among Young Adults in Ugandan Universities', { fontStyle: 'italic', fontWeight: '500', fontSize: u * 3.4 + 'px', lineHeight: '1.25', margin: u * 2 + 'px 0', maxWidth: '78%', textWrap: 'balance' });
+      const p = this.mk('div', { font: '400 ' + Math.max(14, u * 1.4) + 'px Montserrat', letterSpacing: '.04em', color: '#f8e4a0' }, 'Mbarara University of Science and Technology');
+      [l, h, p].forEach((n, k) => { wrap.appendChild(n); this.fade(n, 300 + k * 600); }); scene.dur = 5200;
+    } else if (it.t === 'video') {
+      const vh = H * 0.8, vw = Math.min(W * 0.84, vh * it.ar), vhh = vw / it.ar;
+      const fr = this.mk('div', frameSt);
+      const v = (this.vids && this.vids[it.src]) || document.createElement('video'); Object.assign(v.style, { display: 'block', width: vw + 'px', height: vhh + 'px', background: '#000' });
+      v.playsInline = true; v.preload = 'auto'; v.poster = __asset(IMG + it.poster); if (!v.getAttribute('src')) v.src = __asset(IMG + it.src); else if (v.currentTime) v.currentTime = 0;
+      fr.appendChild(v); wrap.appendChild(fr);
+      const cp = T(this.esc(it.cap), { fontStyle: 'italic', fontWeight: '500', fontSize: Math.max(18, u * 2.2) + 'px', marginTop: '16px' });
+      wrap.appendChild(cp); this.fade(cp, 800);
+      scene.run = async () => {
+        await this.sleep(800);
+        if (!this.skip) {
+          v.muted = false; v.volume = 1;
+          try { await v.play(); } catch (e) { v.muted = true; v.play().catch(() => {}); }
+          await this.waitVideo(v);
+        }
+        v.pause(); this.duck(false);
+        if (!this.skip) await this.sleep(1200);
+      };
+    } else if (it.t === 'finale') {
+      const ar = this.ar['12_phd_regalia_portrait.png'] || 0.62, ph = H * 0.4;
+      const oval = this.mk('div', { padding: '12px', borderRadius: '50%', background: GOLD, boxShadow: '0 0 60px rgba(227,187,76,.3)' });
+      const im = this.mk('img', { display: 'block', width: ph * 0.78 + 'px', height: ph + 'px', borderRadius: '50%', objectFit: 'cover', objectPosition: '50% 20%' }); im.src = __asset(IMG + '12_phd_regalia_portrait.png');
+      oval.appendChild(im); wrap.appendChild(oval); this.fade(oval, 300);
+      const h = T('Congratulations, <span style="font-style:italic;font-weight:500;background:' + GOLD + ';-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.05em">Dr. Kyosaba.</span>', { fontWeight: '700', fontSize: u * 5 + 'px', lineHeight: '1.02', margin: u * 1.8 + 'px 0 ' + u * 1.4 + 'px' });
+      wrap.appendChild(h); this.fade(h, 1500);
+      const ev = this.mk('div', { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '36px', textAlign: 'left', font: '400 ' + Math.max(14, u * 1.35) + 'px/1.5 Montserrat' },
+        '<div style="border-top:1px solid #e3bb4c;padding-top:10px"><b style="display:block;font-weight:600;font-size:.85em;letter-spacing:.2em;text-transform:uppercase;color:#e3bb4c;margin-bottom:4px">Thanksgiving Mass</b>12:00 Noon<br>Bulindo Catholic Church</div><div style="border-top:1px solid #e3bb4c;padding-top:10px"><b style="display:block;font-weight:600;font-size:.85em;letter-spacing:.2em;text-transform:uppercase;color:#e3bb4c;margin-bottom:4px">Celebration Reception</b>2:00 PM<br>G1 Gardens, Nakwero</div>');
+      wrap.appendChild(ev); this.fade(ev, 2600);
+      const d = this.mk('div', { marginTop: u * 1.6 + 'px', font: '500 ' + Math.max(14, u * 1.4) + 'px Montserrat', letterSpacing: '.14em', textTransform: 'uppercase', color: '#f8e4a0' }, 'Sunday, 29th November 2026');
+      wrap.appendChild(d); this.fade(d, 3600);
+      kb(wrap, 9000, 1.03); scene.dur = 10000;
+    }
+    return scene;
+  }
+
+  renderVals() {
+    const s = this.state, ph = s.phase;
+    return {
+      stageRef: this.stageRef, barRef: this.barRef,
+      showStart: ph === 'idle' || ph === 'loading',
+      showEnd: ph === 'ended' && !s.recording,
+      showControls: (ph === 'playing' || ph === 'ended') && !s.recording,
+      recMsg: s.recMsg, record: this.record,
+      startLabel: ph === 'loading' ? 'Preparing ' + s.pct + '%' : 'Play Memory Lane',
+      startOpacity: ph === 'loading' ? 0.7 : 1,
+      musicLabel: s.musicName ? 'Music: ' + s.musicName : 'Use different music instead',
+      uiOpacity: s.ui || s.paused ? 1 : 0,
+      uiPointer: s.ui || s.paused ? 'auto' : 'none',
+      cursor: ph === 'playing' && !s.ui && !s.paused ? 'none' : 'default',
+      playIcon: s.paused ? 'M2 1l9 5-9 5z' : 'M2 1h3v10H2zM7 1h3v10H7z',
+      label: s.label,
+      wake: this.wake, start: this.start, replay: this.replay, toggle: this.toggle, next: this.next, prev: this.prev, fullscreen: this.fullscreen, pickMusic: this.pickMusic
+    };
+  }
+}
+</script>
+</body>
+</html>
