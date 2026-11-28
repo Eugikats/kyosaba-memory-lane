@@ -209,9 +209,11 @@ class Component extends DCLogic {
   }
   alignWait() {
     return new Promise(res => {
-      const a = this.customAudio; let last = null;
+      const a = this.customAudio; let last = null, waited = 0, then = Date.now();
+      if (a && a.paused && !this.paused) a.play().catch(() => {});
       const tk = setInterval(() => {
-        if (this.skip || this.dead || !a) { clearInterval(tk); res(); return; }
+        const now = Date.now(); if (!this.paused) waited += now - then; then = now;
+        if (this.skip || this.dead || !a || waited > this.Q * 1500) { clearInterval(tk); res(); return; }
         const ph = ((a.currentTime - this.BO) % this.Q + this.Q) % this.Q;
         if (last !== null && ph < last - this.Q / 2) { clearInterval(tk); res(); return; }
         last = ph;
@@ -332,7 +334,7 @@ class Component extends DCLogic {
     const p = !this.state.paused; this.paused = p; this.setState({ paused: p });
     const st = this.stage;
     st.getAnimations({ subtree: true }).forEach(a => p ? a.pause() : a.play());
-    st.querySelectorAll('video').forEach(v => { if (p) v.pause(); else v.play().catch(() => {}); });
+    st.querySelectorAll('video').forEach(v => { if (p) v.pause(); else if (!v.dataset.done) v.play().catch(() => {}); });
     if (this.ctx) p ? this.ctx.suspend() : this.ctx.resume();
     if (this.customAudio) p || (this.fixedVol && this.ducked) ? this.customAudio.pause() : this.customAudio.play().catch(() => {});
   };
@@ -358,6 +360,7 @@ class Component extends DCLogic {
       let e = 0;
       const tk = setInterval(() => {
         if (!this.paused) e += 100;
+        const left = Math.min(20 - e / 1000, (v.duration || 20) - v.currentTime); if (left < 1) v.volume = Math.max(0, Math.min(1, left));
         if (this.skip || this.dead || v.ended || e >= 20000) { clearInterval(tk); res(); }
       }, 100);
     });
@@ -381,7 +384,7 @@ class Component extends DCLogic {
       const old = this.cur; this.cur = scene.el;
       if (old) { old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: this.beatOn ? 700 : 1500, fill: 'forwards', easing: 'ease-in-out' }).onfinish = () => old.remove(); }
       if (scene.run) await scene.run(); else await this.sleep(this.beatOn ? scene.dur - 700 : scene.dur);
-      if (this.beatOn && !this.skip && this.i < this.items.length - 1) await this.alignWait();
+      if (this.beatOn && it.t !== 'video' && !this.skip && this.i < this.items.length - 1) await this.alignWait();
       this.skip = false;
       if (this.jump != null) { this.i = this.jump; this.jump = null; } else this.i++;
     }
@@ -491,7 +494,7 @@ class Component extends DCLogic {
       const vh = H * 0.8, vw = Math.min(W * 0.84, vh * it.ar), vhh = vw / it.ar;
       const fr = this.mk('div', frameSt);
       const v = (this.vids && this.vids[it.src]) || document.createElement('video'); Object.assign(v.style, { display: 'block', width: vw + 'px', height: vhh + 'px', background: '#000' });
-      v.playsInline = true; v.preload = 'auto'; v.poster = __asset(IMG + it.poster); if (!v.getAttribute('src')) v.src = __asset(IMG + it.src); else if (v.currentTime) v.currentTime = 0;
+      v.playsInline = true; v.preload = 'auto'; v.poster = __asset(IMG + it.poster); delete v.dataset.done; if (!v.getAttribute('src')) v.src = __asset(IMG + it.src); else if (v.currentTime) v.currentTime = 0;
       fr.appendChild(v); wrap.appendChild(fr);
       const cp = T(this.esc(it.cap), { fontStyle: 'italic', fontWeight: '500', fontSize: Math.max(18, u * 2.2) + 'px', marginTop: '16px' });
       wrap.appendChild(cp); this.fade(cp, 800);
@@ -499,11 +502,11 @@ class Component extends DCLogic {
         await this.sleep(800);
         if (!this.skip) {
           v.muted = false; v.volume = 1;
-          try { await v.play(); } catch (e) { v.muted = true; v.play().catch(() => {}); }
+          const started = v.play(); if (started) started.catch(() => { if (!this.paused && !this.skip) { v.muted = true; v.play().catch(() => {}); } });
           await this.waitVideo(v);
         }
-        v.pause(); this.duck(false);
-        if (!this.skip) await this.sleep(1200);
+        v.dataset.done = '1'; v.pause(); this.duck(false);
+        if (!this.skip) await this.sleep(200);
       };
     } else if (it.t === 'finale') {
       const ar = this.ar['12_phd_regalia_portrait.png'] || 0.62, ph = H * 0.4;
